@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SONIC//NET — Global Sound Healing Grid</title>
+<meta name="claude:search" content="A dark, spy-style interactive world map of sound healing centers, schools, practitioners and associations. Zoom from the whole globe down to street level, filter by type and country, search names and directors, and open a dossier for each sourced record. Looks like a green-on-black radar or intelligence console with scanlines.">
 <style>/*LEAFLET_CSS*/</style>
 <style>/*CLUSTER_CSS*/</style>
 <style>
@@ -259,9 +260,11 @@ async function osmScan(auto){const b=$('osmbtn');if(b.disabled)return;b.disabled
   if(base.some(r=>Math.abs(r.lat-lat)<.03&&Math.abs(r.lon-lon)<.03&&r.name.toLowerCase().slice(0,10)===n.toLowerCase().slice(0,10)))continue;
   out.push({osm:1,name:n,type:classify(n,t),director:t.operator?('operator: '+t.operator):'',city:t['addr:city']||t['addr:town']||t['addr:village']||'',country:countryAt(lat,lon),lat,lon,precision:'exact',website:t.website||t['contact:website']||t.url||'',source:'https://www.openstreetmap.org/'+e.type+'/'+e.id})}
  osm=out;store.set('snet_osm',osm);store.set('snet_osm_t',Date.now());fillCountries();render();toast('OpenStreetMap: найдено '+out.length+' объектов');}
+const CAN_OSM=/^(127\.0\.0\.1|localhost)$/.test(location.hostname)||location.protocol==='file:'||location.hostname.endsWith('github.io');
+if(!CAN_OSM){$('osmbtn').disabled=true;$('osmbtn').textContent='скан OSM — в exe-версии'}
 $('osmbtn').onclick=()=>osmScan(false);$('osmShow').onchange=()=>{fillCountries();render()};
 // auto-scan once on first online launch (and refresh if older than 14 days)
-setTimeout(()=>{const ts=store.get('snet_osm_t',0);if($('net').textContent.includes('ONLINE')&&(!osm.length||Date.now()-ts>14*864e5))osmScan(true)},4000);
+setTimeout(()=>{const ts=store.get('snet_osm_t',0);if(CAN_OSM&&$('net').textContent.includes('ONLINE')&&(!osm.length||Date.now()-ts>14*864e5))osmScan(true)},4000);
 // keep-alive for the desktop launcher
 if(location.protocol.startsWith('http')&&location.hostname==='127.0.0.1')setInterval(()=>fetch('/ping').catch(()=>{}),4000);
 render();
