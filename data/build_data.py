@@ -1,7 +1,8 @@
 """Build centers.json / centers.csv from records.py (city-level geocoding, offline)."""
 import csv, json, hashlib, math, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
-from records import R, EXTRA, COUNTRY
+from records import R, EXTRA, COUNTRY, COUNTRY_EXTRA
+COUNTRY.update(COUNTRY_EXTRA)
 import geonamescache
 
 gc = geonamescache.GeonamesCache()

@@ -170,6 +170,41 @@ R = [
 # ---------- Africa ----------
 ("Luna Sound Healing","center","Audrey Johnson (owner)","Cape Town","ZA","","https://glamour.co.za/wellness/sound-therapy-is-the-latest-wellness-practice-to-raise-your-vibrational-frequency-88770e28-9d0f-4610-ac57-c21419f61198"),
 ("Muizenberg Sound Bath Studio","center","Leandra Besters","Muizenberg","ZA","","https://www.quicket.co.za/organisers/52767-leandra-besters"),
+# ---------- round 2 ----------
+("Mantra Yoga Meditation","center","","Ubud","ID","","https://whatsnewindonesia.com/bali/best-sound-healing-bali"),
+("Sanctuary Potato Head","center","","Seminyak","ID","","https://whatsnewindonesia.com/bali/best-sound-healing-bali"),
+("Serendipity Sounds","practice","Janice","Ubud","ID","","https://whatsnewindonesia.com/bali/best-sound-healing-bali"),
+("The Path Yoga Center","center","","Canggu","ID","","https://whatsnewindonesia.com/bali/best-sound-healing-bali"),
+("Torkom Ji Sound Baths","practice","Torkom Ji","Los Angeles","US","","https://laist.com/news/entertainment/best-sound-baths"),
+("Luminescence","practice","Liza Sat-Akal Camba","Los Angeles","US","","https://laist.com/news/entertainment/best-sound-baths"),
+("Unplug: Sound Healing","center","","Los Angeles","US","","https://laist.com/news/entertainment/best-sound-baths"),
+("Den Meditation","center","","Los Angeles","US","","https://laist.com/news/entertainment/best-sound-baths"),
+("The Fragrance of Sound","practice","Mari MacEwen","Los Angeles","US","","https://laist.com/news/entertainment/best-sound-baths"),
+("La Mer","practice","Meredith Claire","North Hollywood","US","","https://laist.com/news/entertainment/best-sound-baths"),
+("The Integratron","center","built by George Van Tassel","Landers","US","","https://laist.com/news/entertainment/best-sound-baths"),
+("Yin-ki Wellness & Coaching","practice","Yinki","Hong Kong","HK","","https://www.localiiz.com/post/living-wellness-sound-healing-hong-kong"),
+("Singing Bowls Master","school","Akash Banjara","Hong Kong","HK","","https://www.localiiz.com/post/living-wellness-sound-healing-hong-kong"),
+("Re-mind Workshop","practice","Madalena Ng","Hong Kong","HK","","https://www.localiiz.com/post/living-wellness-sound-healing-hong-kong"),
+("Villa Sage","center","","Dubai","AE","","https://whatson.ae/2026/03/the-best-places-for-sound-healing-in-dubai/"),
+("Seva","center","","Dubai","AE","","https://whatson.ae/2026/03/the-best-places-for-sound-healing-in-dubai/"),
+# Nordics
+("Lydbad at Nørrebro Teater","practice","Cecilie Dahlin","Copenhagen","DK","","https://www.nbt.dk/en/shows/lydbad-2026-27/"),
+("House of Awakening","center","","Copenhagen","DK","https://www.houseofawakening.dk/lydbad/","https://www.meetup.com/copenhagen-meditation-ceremonies-workshops/events/311898738"),
+("Ma Sagesse (vibroacoustic & sound therapy)","practice","","Copenhagen","DK","","https://ma-sagesse.reservio.com/services/1153c916-3378-4623-b8f4-f4bf4918751c"),
+("Lydbad med Anders Rhedin","practice","Anders Rhedin","Copenhagen","DK","","https://billetto.dk/e/fordybelse-pa-museet-lydbad-med-anders-rhedin-billetter-501894?locale=en"),
+("Lydbad at Boretunet","center","","Klepp","NO","https://www.boretunet.no/lydbad","https://www.fjordnorway.com/en/see-and-do/lydbad-sound-bath-at-boretunet"),
+("Mash Recovery","center","","Oslo","NO","","https://www.brucestudios.com/en/discover/oslo/all/sound-healing"),
+("Yogic Shala","center","","Oslo","NO","","https://www.brucestudios.com/en/discover/oslo/all/sound-healing"),
+("Grounded Factory","center","Sofie Kraft","Stockholm","SE","https://groundedfactory.com","https://www.brucestudios.com/en/discover/stockholm/all/sound-healing"),
+("Hagabadet (ljudbad classes)","center","","Stockholm","SE","","https://www.hagabadet.se/aktuellt/nyhet-upplev-soundhealing-for-en-lakande-effekt/"),
+("The Well Zone","center","","Stockholm","SE","","https://www.brucestudios.com/da/discover/stockholm/all/sound-healing"),
+("Sound Energy (Peter Hess sound massage)","practice","","","SE","","https://boka.se/soundenergy"),
+("Love Yoga Umeå","center","","Umeå","SE","","https://visitumea.se/en/sound-bath"),
+("Olkkari – Irtiottojen olohuone","center","","Tampere","FI","","https://www.visitfinland.com/de/produkt/3f57b158-7927-41f3-9fdc-de7307a5437d/aanimaljarentoutus/"),
+("Rentoutumisen ullakko","center","","Tampere","FI","","https://www.visitfinland.com/de/produkt/7ba32934-de54-43a4-a2c8-871d6cf559a0/aanimaljarentoutus-rentoutumisen-ullakko/"),
+("Blue Lagoon Retreat – Sound Healing","center","","Grindavík","IS","https://www.bluelagoon.com/sound-healing-at-the-retreat","https://bluelagoon.com/experiences/sound-healing"),
+("Sound Healing, Meditation & Wellness Retreat","center","","Grímsnes","IS","","https://bookretreats.com/s/meditation-retreats/sound-bath-retreats/iceland"),
+("Group sound bath with Jacek Szeloch","practice","Jacek Szeloch","Reykjavik","IS","","https://visitreykjavik.is/event/peaceful-evening-floating-relaxation-and-group-sound-bath-0"),
 ]
 
 # Coordinates for places not in the GeoNames 15k city list (approx. town centre)
@@ -185,7 +220,12 @@ EXTRA = {
  ("Canggu","ID"):(-8.648,115.138),("Koh Phangan","TH"):(9.733,100.013),
  ("Koh Samui","TH"):(9.512,100.014),("Muizenberg","ZA"):(-34.108,18.469),
  ("Hong Kong","HK"):(22.280,114.170),("Singapore","SG"):(1.290,103.852),
+ ("Seminyak","ID"):(-8.691,115.168),("North Hollywood","US"):(34.172,-118.379),
+ ("Landers","US"):(34.333,-116.398),("Klepp","NO"):(58.774,5.631),
+ ("Grindavík","IS"):(63.842,-22.433),("Grímsnes","IS"):(64.05,-20.85),("Reykjavik","IS"):(64.146,-21.942),
+ ("Umeå","SE"):(63.826,20.263),("Copenhagen","DK"):(55.676,12.568),
 }
+COUNTRY_EXTRA = {"SE":(62.0,15.0)}
 COUNTRY = {"US":(39.5,-98.35),"CA":(56.1,-106.3),"MX":(23.6,-102.5),"BR":(-14.2,-51.9),
  "GB":(52.8,-1.6),"DE":(51.2,10.4),"RU":(55.75,37.62),"AE":(24.4,54.4),"SA":(23.9,45.1),
  "AU":(-25.3,133.8),"GR":(39.07,21.82)}
