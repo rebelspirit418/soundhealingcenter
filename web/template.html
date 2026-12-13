@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SONIC//NET — Global Sound Healing Grid</title>
+<style>/*LEAFLET_CSS*/</style>
+<style>/*CLUSTER_CSS*/</style>
+<style>
+:root{--a:#39ff7a;--a2:rgba(57,255,122,.55);--a3:rgba(57,255,122,.14);--bg:#030605;--pan:rgba(4,10,7,.86);--txt:#b9f5cc;--dim:#4f7a5d}
+body.t-amber{--a:#ffb000;--a2:rgba(255,176,0,.55);--a3:rgba(255,176,0,.14);--txt:#ffe2a8;--dim:#7d6533}
+body.t-cyan{--a:#22e5ff;--a2:rgba(34,229,255,.55);--a3:rgba(34,229,255,.14);--txt:#bff6ff;--dim:#3f7480}
+body.t-red{--a:#ff3045;--a2:rgba(255,48,69,.55);--a3:rgba(255,48,69,.14);--txt:#ffc4ca;--dim:#80404a}
+body.t-violet{--a:#b76bff;--a2:rgba(183,107,255,.55);--a3:rgba(183,107,255,.14);--txt:#e6cfff;--dim:#634a80}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font:12px/1.45 "Consolas","Cascadia Mono","JetBrains Mono","Courier New",monospace;overflow:hidden}
+#map{position:absolute;inset:0;background:#020403}
+.leaflet-container{background:#020403;font:inherit}
+.leaflet-tile-pane{filter:var(--tilefilter,none)}
+body.tint .leaflet-tile-pane{--tilefilter:grayscale(1) brightness(.9) contrast(1.15)}
+#fx{pointer-events:none;position:absolute;inset:0;z-index:800;
+ background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.75) 100%)}
+#fx.off{background:none}
+#grid{pointer-events:none;position:absolute;inset:0;z-index:799;background-image:linear-gradient(var(--a3) 1px,transparent 1px),linear-gradient(90deg,var(--a3) 1px,transparent 1px);background-size:80px 80px;opacity:.35}
+.hud{position:absolute;z-index:900;background:var(--pan);border:1px solid var(--a2);box-shadow:0 0 18px var(--a3),inset 0 0 30px rgba(0,0,0,.6);backdrop-filter:blur(3px)}
+.hud:before,.hud:after{content:"";position:absolute;width:12px;height:12px;border:2px solid var(--a)}
+.hud:before{top:-2px;left:-2px;border-right:0;border-bottom:0}.hud:after{bottom:-2px;right:-2px;border-left:0;border-top:0}
+h1{margin:0;font-size:15px;letter-spacing:.18em;color:var(--a);text-shadow:0 0 8px var(--a2)}
+.sub{color:var(--dim);font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+#left{top:12px;left:12px;width:330px;bottom:46px;display:flex;flex-direction:column;padding:12px}
+#left.min{bottom:auto}#left.min .body{display:none}
+.body{display:flex;flex-direction:column;min-height:0;flex:1}
+.row{display:flex;gap:6px;align-items:center;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.stat{border:1px solid var(--a3);padding:5px 6px}.stat b{display:block;font-size:18px;color:var(--a);text-shadow:0 0 6px var(--a2)}.stat span{font-size:9px;color:var(--dim);letter-spacing:.12em}
+input,select,button{font:inherit;color:var(--txt);background:rgba(0,0,0,.55);border:1px solid var(--a2);padding:5px 7px;outline:none}
+input:focus,select:focus{border-color:var(--a);box-shadow:0 0 8px var(--a2)}
+button{cursor:pointer;text-transform:uppercase;letter-spacing:.08em;font-size:10px}
+button:hover{background:var(--a3);color:var(--a)}
+#q{flex:1}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:8px}
+.tg{display:flex;align-items:center;gap:6px;cursor:pointer;border:1px solid transparent;padding:3px 5px;user-select:none}
+.tg:hover{border-color:var(--a3)}.tg.off{opacity:.35}
+.tg i{width:10px;height:10px;border-radius:50%;box-shadow:0 0 8px currentColor;background:currentColor}
+.tg em{margin-left:auto;font-style:normal;color:var(--dim)}
+.lbl{color:var(--dim);font-size:10px;letter-spacing:.15em;margin-top:10px;text-transform:uppercase}
+#list{flex:1;overflow:auto;margin-top:6px;border-top:1px solid var(--a3);min-height:60px}
+#list div{padding:5px 4px;border-bottom:1px solid rgba(255,255,255,.04);cursor:pointer;display:flex;gap:6px}
+#list div:hover{background:var(--a3)}#list i{flex:0 0 7px;height:7px;margin-top:5px;border-radius:50%;background:currentColor;box-shadow:0 0 6px currentColor}
+#list small{display:block;color:var(--dim)}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-thumb{background:var(--a2)}::-webkit-scrollbar-track{background:transparent}
+#dossier{top:12px;right:12px;width:360px;padding:14px;display:none;max-height:calc(100% - 70px);overflow:auto}
+#dossier .sub{padding-right:110px}
+#dossier .stamp{position:absolute;right:14px;top:22px;border:2px solid #ff3045;color:#ff3045;padding:1px 6px;transform:rotate(6deg);font-size:10px;letter-spacing:.15em;opacity:.85}
+#dossier h2{margin:6px 0 10px;font-size:15px;color:var(--a);padding-right:80px}
+.f{display:grid;grid-template-columns:96px 1fr;gap:4px;padding:4px 0;border-bottom:1px dashed var(--a3)}
+.f span{color:var(--dim);font-size:10px;letter-spacing:.1em}
+.f a{color:var(--a);word-break:break-all}
+.redact{background:var(--txt);color:transparent;user-select:none}
+#status{left:12px;right:12px;bottom:10px;height:28px;display:flex;align-items:center;gap:18px;padding:0 12px;font-size:11px}
+#status .blink{color:var(--a);animation:bl 1.2s steps(2) infinite}@keyframes bl{50%{opacity:.15}}
+#status .sp{margin-left:auto}
+.zbtn{position:absolute;z-index:900;right:12px;bottom:52px;display:flex;flex-direction:column;gap:4px}
+.zbtn button{width:34px;height:34px;font-size:16px;padding:0;background:var(--pan)}
+.leaflet-control-zoom,.leaflet-control-attribution{display:none}
+.attr{position:absolute;z-index:850;right:56px;bottom:44px;font-size:9px;color:var(--dim)}
+.attr a{color:var(--dim)}
+.mk{border-radius:50%;box-shadow:0 0 10px 2px currentColor;background:currentColor;border:1px solid rgba(0,0,0,.6)}
+.mk.sel{animation:pulse 1.1s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 currentColor}100%{box-shadow:0 0 0 18px transparent}}
+.mk.ctry{opacity:.6;outline:1px dashed currentColor;outline-offset:3px}
+.cl{display:flex;align-items:center;justify-content:center;border-radius:50%;color:var(--a);font-weight:bold;
+ background:radial-gradient(circle,rgba(0,0,0,.85) 45%,var(--a3) 46%,transparent 70%);border:1px solid var(--a);box-shadow:0 0 14px var(--a2);text-shadow:0 0 6px var(--a)}
+.leaflet-tooltip.tip{background:var(--pan);color:var(--txt);border:1px solid var(--a2);border-radius:0;box-shadow:0 0 10px var(--a3);font:11px Consolas,monospace}
+.leaflet-tooltip.tip:before{display:none}
+#boot{position:absolute;inset:0;z-index:2000;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--a);transition:opacity .6s}
+#radar{width:170px;height:170px;border-radius:50%;border:1px solid var(--a2);position:relative;overflow:hidden;
+ background:repeating-radial-gradient(circle,transparent 0 28px,var(--a3) 28px 29px)}
+#radar:after{content:"";position:absolute;inset:0;background:conic-gradient(from 0deg,var(--a2),transparent 25%);animation:sw 1.4s linear infinite;border-radius:50%}
+@keyframes sw{to{transform:rotate(360deg)}}
+#bootlog{margin-top:18px;height:80px;width:380px;font-size:11px;white-space:pre}
+#drop{position:absolute;inset:0;z-index:1500;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.75);font-size:18px;color:var(--a);border:2px dashed var(--a)}
+#help{display:none;left:50%;top:50%;transform:translate(-50%,-50%);width:520px;padding:16px;z-index:1100}
+#help code{color:var(--a)}
+.toast{position:absolute;z-index:1200;left:50%;top:16px;transform:translateX(-50%);padding:8px 14px}
+</style>
+</head>
+<body class="tint">
+<div id="map"></div><div id="grid"></div><div id="fx"></div>
+<div id="boot"><div id="radar"></div><div id="bootlog"></div></div>
+<div id="drop">ОТПУСТИТЕ ФАЙЛ CSV / JSON ДЛЯ ИМПОРТА</div>
+
+<div id="left" class="hud">
+ <div style="display:flex;align-items:flex-start;gap:8px">
+  <div style="flex:1"><h1>SONIC//NET</h1><div class="sub">Global sound healing grid · level 3 clearance</div></div>
+  <button id="minbtn" title="Свернуть">_</button>
+ </div>
+ <div class="body">
+  <div class="stats"><div class="stat"><b id="sN">0</b><span>ОБЪЕКТОВ</span></div><div class="stat"><b id="sC">0</b><span>СТРАН</span></div><div class="stat"><b id="sD">0</b><span>ДИРЕКТОРОВ</span></div></div>
+  <div class="row"><input id="q" placeholder="поиск: имя, директор, город…  [ / ]"></div>
+  <div class="types" id="types"></div>
+  <div class="row"><select id="ctry" style="flex:1"><option value="">◉ все страны</option></select></div>
+  <div class="row" style="flex-wrap:wrap">
+   <label class="tg" id="dirOnly" style="padding-left:0"><input type="checkbox" id="dirChk"> только с директором</label>
+  </div>
+  <div class="lbl">Вид</div>
+  <div class="row">
+   <select id="theme" title="Цвет интерфейса"><option value="">● зелёный</option><option value="t-amber">● янтарь</option><option value="t-cyan">● циан</option><option value="t-red">● красный</option><option value="t-violet">● фиолет</option></select>
+   <select id="base" title="Подложка" style="flex:1"><option value="dark">тёмная карта</option><option value="sat">спутник</option><option value="vector">только контуры (офлайн)</option></select>
+  </div>
+  <div class="row">
+   <select id="mode" style="flex:1"><option value="cl">кластеры</option><option value="pts">все точки</option></select>
+   <button id="fxbtn" title="Скан-линии">CRT</button><button id="gridbtn" title="Сетка">GRID</button>
+  </div>
+  <div class="row"><button id="imp" style="flex:1">⇪ импорт</button><button id="exp" style="flex:1">⇩ экспорт</button><button id="restore" style="flex:1" title="Вернуть скрытые">↺ скрытые</button><button id="hbtn">?</button></div>
+  <input type="file" id="file" accept=".csv,.json" style="display:none">
+  <div class="lbl">Цели в зоне видимости: <span id="vis">0</span></div>
+  <div id="list"></div>
+ </div>
+</div>
+
+<div id="dossier" class="hud"></div>
+
+<div id="help" class="hud">
+ <h1>СПРАВКА</h1>
+ <p>Колесо / <code>+</code> <code>-</code> — зум (до уровня улиц). Клик по точке — досье. <code>/</code> — поиск. <code>Esc</code> — закрыть досье. <code>F</code> — полный экран. <code>H</code> — скрыть выбранную точку.</p>
+ <p>Цвета: <span style="color:#39ff7a">●</span> центр/студия, <span style="color:#ffb000">●</span> школа/академия, <span style="color:#22e5ff">●</span> практик, <span style="color:#ff3df0">●</span> ассоциация. Точка с пунктирной рамкой — известна только страна.</p>
+ <p>Импорт: CSV или JSON с колонками <code>name,type,director,city,country,lat,lon,website,source</code>. type = center | school | practice | assoc. Можно перетащить файл прямо на карту. Импорт и скрытые точки сохраняются на этом компьютере.</p>
+ <p>Координаты записей — уровень города (точный адрес не геокодирован). Каждая запись имеет ссылку на открытый источник.</p>
+ <button onclick="help.style.display='none'">закрыть</button>
+</div>
+
+<div class="zbtn"><button id="zin">+</button><button id="zout">−</button><button id="zw" title="Весь мир" style="font-size:12px">◎</button></div>
+<div class="attr" id="attr"></div>
+<div id="status" class="hud"><span class="blink">● LIVE</span><span id="ll">LAT —  LON —</span><span id="zl">ZOOM 2</span><span id="net">SAT-LINK …</span><span class="sp" id="clock"></span></div>
+
+<script>/*LEAFLET_JS*/</script>
+<script>/*CLUSTER_JS*/</script>
+<script>/*TOPO_JS*/</script>
+<script>
+const BASE_DATA=/*DATA*/;
+const WORLD=/*WORLD*/;
+const TYPES={center:{c:'#39ff7a',n:'Центр / студия'},school:{c:'#ffb000',n:'Школа / академия'},practice:{c:'#22e5ff',n:'Практик'},assoc:{c:'#ff3df0',n:'Ассоциация'}};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let imported=store.get('snet_imported',[]),hidden=new Set(store.get('snet_hidden',[])),offTypes=new Set(),sel=null;
+const all=()=>BASE_DATA.concat(imported);
+const $=id=>document.getElementById(id);
+
+// boot
+(function(){const L=['> handshake sat-link ........ ok','> decrypt resonance grid ..... ok','> load '+all().length+' dossiers ........ ok','> calibrate optics ........... ok','> ACCESS GRANTED'];let i=0;const t=setInterval(()=>{$('bootlog').textContent+=L[i++]+'\n';if(i>=L.length){clearInterval(t);setTimeout(()=>{$('boot').style.opacity=0;setTimeout(()=>$('boot').remove(),600)},250)}},170)})();
+
+const map=L.map('map',{worldCopyJump:true,minZoom:2,maxZoom:19,zoomSnap:.5,zoomDelta:.5,wheelPxPerZoomLevel:90,preferCanvas:false}).setView([25,10],2.5);
+const bases={
+ dark:L.layerGroup([L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19}),L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,pane:'shadowPane'})]),
+ sat:L.layerGroup([L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19}),L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,pane:'shadowPane'})]),
+ vector:L.layerGroup()};
+const ATTR={dark:'© OpenStreetMap · © CARTO',sat:'Imagery © Esri · © CARTO',vector:'Natural Earth'};
+const geo=topojson.feature(WORLD,WORLD.objects.countries);
+// unwrap rings that cross the antimeridian (Russia, Fiji…) to avoid horizontal artefacts
+(function fix(){const ring=r=>{let jump=false;for(let i=1;i<r.length;i++)if(Math.abs(r[i][0]-r[i-1][0])>180)jump=true;if(jump)r.forEach(p=>{if(p[0]<0)p[0]+=360})};
+ geo.features=geo.features.filter(f=>f.id!=='010');geo.features.forEach(f=>{const g=f.geometry;if(!g)return;if(g.type==='Polygon')g.coordinates.forEach(ring);else g.coordinates.forEach(pl=>pl.forEach(ring))})})();
+const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
+const outline=L.geoJSON(geo,{interactive:false,style:()=>({color:css('--a'),weight:.7,opacity:.55,fillColor:css('--a'),fillOpacity:.03})}).addTo(map);
+let curBase='dark';
+function setBase(b){Object.values(bases).forEach(l=>map.removeLayer(l));bases[b].addTo(map);curBase=b;$('attr').innerHTML=ATTR[b];outline.setStyle({opacity:b==='vector'?.8:.35,fillOpacity:b==='vector'?.06:0});document.body.classList.toggle('tint',b==='dark')}
+setBase('dark');
+// connectivity probe
+(function(){const im=new Image();im.onload=()=>$('net').textContent='SAT-LINK ONLINE';im.onerror=()=>{$('net').textContent='SAT-LINK OFFLINE · VECTOR MODE';setBase('vector');$('base').value='vector'};im.src='https://a.basemaps.cartocdn.com/dark_nolabels/1/0/0.png?'+Date.now()})();
+
+const cluster=L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:45,spiderfyOnMaxZoom:true,disableClusteringAtZoom:13,
+ iconCreateFunction:c=>{const n=c.getChildCount(),s=n<10?30:n<50?38:48;return L.divIcon({html:'<div class="cl" style="width:'+s+'px;height:'+s+'px">'+n+'</div>',className:'',iconSize:[s,s]})}});
+const plain=L.layerGroup();
+let layer=cluster;map.addLayer(cluster);
+const markers=new Map();
+function icon(r,on){const s=r.precision==='country'?12:10;return L.divIcon({className:'',iconSize:[s,s],html:'<div class="mk'+(r.precision==='country'?' ctry':'')+(on?' sel':'')+'" style="width:'+s+'px;height:'+s+'px;color:'+(TYPES[r.type]||TYPES.center).c+'"></div>'})}
+function key(r){return r.id!=null?'b'+r.id:'i'+r.name+r.lat}
+function visible(r){const q=$('q').value.trim().toLowerCase(),c=$('ctry').value;
+ if(hidden.has(key(r))||offTypes.has(r.type))return false;if(c&&r.country!==c)return false;if($('dirChk').checked&&!r.director)return false;
+ if(q&&!(r.name+' '+r.director+' '+r.city+' '+r.country).toLowerCase().includes(q))return false;return true}
+function render(){cluster.clearLayers();plain.clearLayers();markers.clear();const rows=all().filter(visible);
+ rows.forEach(r=>{const m=L.marker([r.lat,r.lon],{icon:icon(r,sel===r)}).bindTooltip('<b>'+esc(r.name)+'</b><br>'+esc(r.director||'— директор не указан'),{className:'tip',direction:'top',offset:[0,-6]});m.on('click',()=>open(r));markers.set(r,m);layer.addLayer(m)});
+ $('sN').textContent=rows.length;$('sC').textContent=new Set(rows.map(r=>r.country)).size;$('sD').textContent=rows.filter(r=>r.director).length;
+ const cnt={};all().forEach(r=>{if(!hidden.has(key(r)))cnt[r.type]=(cnt[r.type]||0)+1});document.querySelectorAll('.tg[data-t] em').forEach(e=>e.textContent=cnt[e.parentNode.dataset.t]||0);
+ updList()}
+function updList(){const b=map.getBounds(),rows=[...markers.keys()].filter(r=>b.contains([r.lat,r.lon])||b.contains([r.lat,r.lon+360])||b.contains([r.lat,r.lon-360])).sort((a,b)=>a.country.localeCompare(b.country)||a.name.localeCompare(b.name));
+ $('vis').textContent=rows.length;$('list').innerHTML=rows.slice(0,400).map((r,i)=>'<div data-i="'+i+'"><i style="color:'+TYPES[r.type].c+'"></i><span>'+esc(r.name)+'<small>'+esc(r.director||'—')+' · '+esc(r.city||'страна')+', '+esc(r.country)+'</small></span></div>').join('');
+ [...$('list').children].forEach(d=>d.onclick=()=>{const r=rows[+d.dataset.i];map.flyTo([r.lat,r.lon],r.precision==='country'?5:14,{duration:1.2});open(r)})}
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function safeUrl(u){return /^https?:\/\//i.test(u||'')?u:''}
+function open(r){const prev=sel;sel=r;if(prev&&markers.get(prev))markers.get(prev).setIcon(icon(prev,false));if(markers.get(r))markers.get(r).setIcon(icon(r,true));
+ const d=$('dossier'),num=String(r.id??'IMP').padStart(4,'0'),w=safeUrl(r.website),s=safeUrl(r.source);
+ d.innerHTML='<div class="sub">DOSSIER #'+num+' · '+(TYPES[r.type]||{}).n+'</div><div class="stamp">'+(r.director?'IDENTIFIED':'UNCONFIRMED')+'</div><h2 id="dn"></h2>'+
+ f('ДИРЕКТОР',r.director?esc(r.director):'<span class="redact">██████████</span> <span style="color:var(--dim)">(нет в открытых данных)</span>')+
+ f('ЛОКАЦИЯ',esc((r.city?r.city+', ':'')+r.country))+f('КООРДИНАТЫ',r.lat.toFixed(4)+', '+r.lon.toFixed(4)+' <span style="color:var(--dim)">('+(r.precision==='country'?'уровень страны':'уровень города')+')</span>')+
+ (w?f('САЙТ','<a href="'+esc(w)+'" target="_blank" rel="noopener">'+esc(w)+'</a>'):'')+(s?f('ИСТОЧНИК','<a href="'+esc(s)+'" target="_blank" rel="noopener">'+esc(s)+'</a>'):'')+
+ '<div class="row"><button onclick="zoomTo()">⌖ приблизить</button><button onclick="hideSel()">✕ скрыть</button><button onclick="closeD()">закрыть</button></div>';
+ d.style.display='block';const t=r.name;let i=0;const h=$('dn');(function ty(){h.textContent=t.slice(0,++i)+(i<t.length?'▌':'');if(i<t.length)setTimeout(ty,14)})()}
+function f(a,b){return '<div class="f"><span>'+a+'</span><div>'+b+'</div></div>'}
+function closeD(){$('dossier').style.display='none';if(sel&&markers.get(sel))markers.get(sel).setIcon(icon(sel,false));sel=null}
+function zoomTo(){if(sel)map.flyTo([sel.lat,sel.lon],sel.precision==='country'?5:16,{duration:1.4})}
+function hideSel(){if(!sel)return;hidden.add(key(sel));store.set('snet_hidden',[...hidden]);closeD();render();toast('Объект скрыт · ↺ чтобы вернуть')}
+function toast(t){const e=document.createElement('div');e.className='hud toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2200)}
+
+// controls
+Object.entries(TYPES).forEach(([k,v])=>{const e=document.createElement('div');e.className='tg';e.dataset.t=k;e.innerHTML='<i style="color:'+v.c+'"></i>'+v.n+'<em>0</em>';e.onclick=()=>{offTypes.has(k)?offTypes.delete(k):offTypes.add(k);e.classList.toggle('off');render()};$('types').appendChild(e)});
+function fillCountries(){const s=$('ctry'),v=s.value,cs=[...new Set(all().map(r=>r.country))].sort();s.innerHTML='<option value="">◉ все страны ('+cs.length+')</option>'+cs.map(c=>'<option>'+esc(c)+'</option>').join('');s.value=v}
+fillCountries();
+$('q').oninput=render;$('dirChk').onchange=render;
+$('ctry').onchange=()=>{render();const rs=[...markers.keys()];if($('ctry').value&&rs.length)map.flyToBounds(L.latLngBounds(rs.map(r=>[r.lat,r.lon])).pad(.4),{maxZoom:11,duration:1.2})};
+$('theme').onchange=e=>{document.body.className=(e.target.value+(curBase==='dark'?' tint':'')).trim();outline.setStyle({color:css('--a'),fillColor:css('--a')});store.set('snet_theme',e.target.value)};
+$('base').onchange=e=>setBase(e.target.value);
+$('mode').onchange=e=>{map.removeLayer(layer);layer=e.target.value==='cl'?cluster:plain;map.addLayer(layer);render()};
+$('fxbtn').onclick=()=>$('fx').classList.toggle('off');$('gridbtn').onclick=()=>$('grid').style.display=$('grid').style.display==='none'?'':'none';
+$('minbtn').onclick=()=>$('left').classList.toggle('min');
+$('restore').onclick=()=>{hidden.clear();store.set('snet_hidden',[]);render();toast('Скрытые объекты возвращены')};
+$('hbtn').onclick=()=>help.style.display='block';
+$('zin').onclick=()=>map.zoomIn(1);$('zout').onclick=()=>map.zoomOut(1);$('zw').onclick=()=>map.flyTo([25,10],2.5);
+const th=store.get('snet_theme','');if(th){$('theme').value=th;$('theme').onchange({target:$('theme')})}
+map.on('moveend',updList);
+map.on('mousemove',e=>{const la=e.latlng.lat,lo=e.latlng.wrap().lng;$('ll').textContent='LAT '+(la>=0?'N':'S')+Math.abs(la).toFixed(4)+'  LON '+(lo>=0?'E':'W')+Math.abs(lo).toFixed(4)});
+map.on('zoomend',()=>$('zl').textContent='ZOOM '+map.getZoom().toFixed(1));
+setInterval(()=>$('clock').textContent=new Date().toISOString().replace('T',' ').slice(0,19)+' UTC',1000);
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='/'){e.preventDefault();$('q').focus()}else if(e.key==='Escape'){closeD();help.style.display='none'}else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}else if(e.key==='h'||e.key==='H')hideSel()});
+
+// import / export
+function parseCSV(t){const rows=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}else if(ch=='"')q=true;else if(ch==','||ch==';'){r.push(c);c=''}else if(ch=='\n'){r.push(c);rows.push(r);r=[];c=''}else if(ch!='\r')c+=ch}if(c||r.length){r.push(c);rows.push(r)}
+ const h=rows.shift().map(x=>x.trim().toLowerCase());return rows.filter(x=>x.length>1).map(x=>Object.fromEntries(h.map((k,i)=>[k,(x[i]||'').trim()])))}
+function ingest(arr){let ok=0;arr.forEach(o=>{const lat=parseFloat(o.lat??o.latitude),lon=parseFloat(o.lon??o.lng??o.longitude);if(!o.name||isNaN(lat)||isNaN(lon))return;
+ const t=(o.type||'center').toLowerCase();imported.push({name:o.name,type:TYPES[t]?t:'center',director:o.director||'',city:o.city||'',country:o.country||'—',lat,lon,precision:o.precision||'city',website:o.website||'',source:o.source||''});ok++});
+ store.set('snet_imported',imported);fillCountries();render();toast('Импортировано: '+ok+' из '+arr.length)}
+function readFile(f){const rd=new FileReader();rd.onload=()=>{try{const t=rd.result;ingest(f.name.toLowerCase().endsWith('.json')?[].concat(JSON.parse(t)):parseCSV(t))}catch(e){toast('Ошибка формата файла')}};rd.readAsText(f,'utf-8')}
+$('imp').onclick=()=>$('file').click();$('file').onchange=e=>{if(e.target.files[0])readFile(e.target.files[0]);e.target.value=''};
+let dc=0;addEventListener('dragenter',e=>{e.preventDefault();dc++;$('drop').style.display='flex'});addEventListener('dragleave',()=>{if(--dc<=0){dc=0;$('drop').style.display='none'}});
+addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();dc=0;$('drop').style.display='none';if(e.dataTransfer.files[0])readFile(e.dataTransfer.files[0])});
+$('exp').onclick=()=>{const cols=['name','type','director','city','country','lat','lon','precision','website','source'],rows=[...markers.keys()];
+ const csv='﻿'+cols.join(',')+'\n'+rows.map(r=>cols.map(c=>'"'+String(r[c]??'').replace(/"/g,'""')+'"').join(',')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='soundhealing_centers.csv';a.click()};
+// keep-alive for the desktop launcher
+if(location.protocol.startsWith('http')&&location.hostname==='127.0.0.1')setInterval(()=>fetch('/ping').catch(()=>{}),4000);
+render();
+</script>
+</body>
+</html>
